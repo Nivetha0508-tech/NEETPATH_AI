@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEETPath AI | Your Preparation Companion</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">N</span>
+                <div>
+                    <h2>NEETPath AI</h2>
+                    <small>Your learning companion</small>
+                </div>
+            </div>
+
+            <nav class="navigation">
+                <p class="nav-heading">MENU</p>
+
+                <button class="nav-link active" data-page="dashboard">
+                    <span>⌂</span> Dashboard
+                </button>
+
+                <button class="nav-link" data-page="materials">
+                    <span>▤</span> Study Materials
+                </button>
+
+                <button class="nav-link" data-page="mocktest">
+                    <span>✎</span> Mock Test
+                </button>
+
+                <button class="nav-link" data-page="planner">
+                    <span>▦</span> Study Planner
+                </button>
+
+                <button class="nav-link" data-page="tips">
+                    <span>✦</span> Preparation Tips
+                </button>
+
+
+                <button class="nav-link" data-page="assistant">
+                    <span>✧</span> AI Study Assistant
+                </button>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Small steps every day.</p>
+                <strong>One goal. One journey.</strong>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="welcome-label">YOUR NEET PREPARATION SPACE</p>
+                    <h1>Welcome back, Aspirant!</h1>
+                </div>
+                <div class="profile-circle">A</div>
+            </header>
+
+            <!-- Dashboard -->
+            <section class="page-section active" id="dashboard">
+                <div class="hero-card">
+                    <div>
+                        <p class="hero-label">YOUR JOURNEY STARTS HERE</p>
+                        <h2>Dream big. Prepare smart.</h2>
+                        <p>Stay consistent, track your progress and take one step closer to your goal.</p>
+                        <button class="primary-btn" data-goto="materials">
+                            Explore Study Materials
+                        </button>
+                    </div>
+                    <div class="hero-symbol">✦</div>
+                </div>
+
+                <h2 class="section-title">Your Preparation Overview</h2>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>📚</span>
+                        <p>Total Chapters</p>
+                        <h2 id="total-chapters">12</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>✅</span>
+                        <p>Completed Chapters</p>
+                        <h2 id="completed-chapters">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>📈</span>
+                        <p>Overall Progress</p>
+                        <h2 id="progress-percent">0%</h2>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-heading">
+                        <h3>Study Progress</h3>
+                        <span id="progress-label">Just getting started</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progress-bar"></div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3>Quick Access</h3>
+                    
+<div class="quick-grid">
+    <button data-goto="materials">📖 Study Materials</button>
+    <button data-goto="mocktest">✍️ Take a Mock Test</button>
+    <button data-goto="planner">📅 Plan Your Study</button>
+    <button data-goto="assistant">✨ AI Study Assistant</button>
+</div>
+
+                </div>
+            </section>
+
+            <!-- Study Materials -->
+            <section class="page-section" id="materials">
+                <div class="page-heading">
+                    <p class="welcome-label">LEARN AT YOUR OWN PACE</p>
+                    <h2>Study Materials</h2>
+                    <p>Explore chapters across the three NEET subjects.</p>
+                </div>
+
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-subject="All">All</button>
+                    <button class="filter-btn" data-subject="Physics">Physics</button>
+                    <button class="filter-btn" data-subject="Chemistry">Chemistry</button>
+                    <button class="filter-btn" data-subject="Biology">Biology</button>
+                </div>
+
+                <div class="chapter-list" id="chapter-list"></div>
+            </section>
+
+            <!-- Mock Test -->
+            <section class="page-section" id="mocktest">
+                <div class="page-heading">
+                    <p class="welcome-label">TEST YOUR KNOWLEDGE</p>
+                    <h2>Practice Mock Test</h2>
+                    <p>Try these sample questions and understand your mistakes.</p>
+                </div>
+
+                <div class="content-card quiz-card" id="quiz-container">
+                    <div class="quiz-top">
+                        <span id="question-number">Question 1</span>
+                        <span id="question-total">of 5</span>
+                    </div>
+
+                    <div class="quiz-progress-track">
+                        <div class="quiz-progress-fill" id="quiz-progress"></div>
+                    </div>
+
+                    <h3 id="question-text">Your question will appear here.</h3>
+
+                    <div id="options-container"></div>
+
+                    <p id="answer-feedback"></p>
+
+                    <div class="quiz-actions">
+                        <button class="primary-btn" id="next-question">
+                            Next Question
+                        </button>
+                    </div>
+                </div>
+
+                <div class="content-card result-card hidden" id="quiz-result">
+                    <h2>Test Completed!</h2>
+                    <p>Your score:</p>
+                    <h1 id="final-score">0 / 20</h1>
+                    <div id="result-message"></div>
+                    <button class="primary-btn" id="restart-quiz">Try Again</button>
+                </div>
+            </section>
+
+            <!-- Study Planner -->
+            <section class="page-section" id="planner">
+                <div class="page-heading">
+                    <p class="welcome-label">MAKE EVERY DAY COUNT</p>
+                    <h2>My Study Planner</h2>
+                    <p>Create your daily study tasks and track them.</p>
+                </div>
+
+                <div class="content-card">
+                    <h3>Add a Study Task</h3>
+                    <div class="task-form">
+                        <input type="text" id="task-input"
+                               placeholder="Example: Revise Human Physiology">
+                        <button class="primary-btn" id="add-task">Add Task</button>
+                    </div>
+                    <div id="task-list"></div>
+                </div>
+            </section>
+
+            <!-- Preparation Tips -->
+            <section class="page-section" id="tips">
+                <div class="page-heading">
+                    <p class="welcome-label">A LITTLE GUIDANCE EVERY DAY</p>
+                    <h2>Preparation Tips</h2>
+                    <p>Build effective and consistent study habits.</p>
+                </div>
+
+                <div class="tips-grid">
+                    <div class="content-card">
+                        <span class="tip-icon">🎯</span>
+                        <h3>Set Small Goals</h3>
+                        <p>Break large chapters into smaller topics and complete them one at a time.</p>
+                    </div>
+
+                    <div class="content-card">
+                        <span class="tip-icon">📖</span>
+                        <h3>Revise Regularly</h3>
+                        <p>Make time for revision instead of studying every topic only once.</p>
+                    </div>
+
+                    <div class="content-card">
+                        <span class="tip-icon">✍️</span>
+                        <h3>Practice Questions</h3>
+                        <p>Test your understanding and review every mistake you make.</p>
+                    </div>
+
+                    <div class="content-card">
+                        <span class="tip-icon">⏰</span>
+                        <h3>Stay Consistent</h3>
+                        <p>Follow a realistic study routine and take breaks when needed.</p>
+                    </div>
+                </div>
+            </section>
+
+             <!-- AI Study Assistant -->
+            <section class="page-section" id="assistant">
+
+                <div class="page-heading">
+                    <p class="welcome-label">YOUR PERSONAL LEARNING COMPANION</p>
+                    <h2>AI Study Assistant ✨</h2>
+                    <p>Ask questions and understand difficult NEET concepts.</p>
+                </div>
+
+                 <div class="content-card chat-card">
+
+                     <div class="chat-header">
+                         <div class="chat-avatar">AI</div>
+                         <div>
+                             <h3>NEETPath AI Assistant</h3>
+                             <p>Here to help you learn</p>
+                         </div>
+                    </div>
+                    <button class="clear-chat-btn" id="clear-chat">
+                          🗑 Clear Chat
+                     </button>
+                  <div class="chat-messages" id="chat-messages">
+                      <div class="message ai-message">
+                         Hello! 👋 I'm your NEETPath AI study assistant.
+                         Ask me anything about Physics, Chemistry or Biology.
+                      </div>
+                  </div>
+
+                     <div class="chat-input-area">
+                         <textarea
+                              id="chat-input"
+                             placeholder="Ask your NEET question here..."
+                              rows="2"></textarea>
+
+                        <button class="primary-btn" id="send-message">
+                             Send ➤
+                         </button>
+                     </div>
+
+                     <p class="chat-note">
+                           AI-generated answers may contain mistakes. Verify important concepts
+                          with your trusted study materials.
+                     </p>
+
+                    </div>
+
+            </section>
+
+
+            <footer class="main-footer">
+                NEETPath AI · Learn consistently. Progress confidently.
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
